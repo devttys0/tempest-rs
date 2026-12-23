@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["tempest-rs contributors"]
+
+[workspace.dependencies]
+anyhow = "1"
+num-complex = "0.4"
+rustfft = "6"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+memmap2 = "0.9"
+regex = "1"
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
+
+# Local crates
+tempest-core = { path = "crates/tempest-core" }
+tempest-source = { path = "crates/tempest-source" }
+tempest-dsp-math = { path = "crates/tempest-dsp-math" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

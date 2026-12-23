@@ -1,0 +1,20 @@
+[package]
+name = "tempest-source"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "I/Q sources for tempest-rs: capture files (gqrx/wav) and SoapySDR devices"
+
+[features]
+default = []
+# Enable the live SoapySDR source. Requires the SoapySDR C library + headers.
+soapy = ["dep:soapysdr"]
+
+[dependencies]
+tempest-core.workspace = true
+num-complex.workspace = true
+memmap2.workspace = true
+regex.workspace = true
+anyhow.workspace = true
+soapysdr = { version = "0.4", optional = true }

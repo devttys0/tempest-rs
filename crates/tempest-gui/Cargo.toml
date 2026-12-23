@@ -1,0 +1,22 @@
+[package]
+name = "tempest-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "egui front end for tempest-rs (milestone M3)"
+
+[[bin]]
+name = "tempest-gui"
+path = "src/main.rs"
+
+[dependencies]
+tempest-core.workspace = true
+tempest-source.workspace = true
+anyhow.workspace = true
+num-complex.workspace = true
+eframe = "0.38"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[features]
+soapy = ["tempest-source/soapy"]

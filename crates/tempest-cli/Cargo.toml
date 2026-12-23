@@ -1,0 +1,23 @@
+[package]
+name = "tempest-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Headless tempest-rs: detect parameters and render frames from captures"
+
+[[bin]]
+name = "tempest"
+path = "src/main.rs"
+
+[dependencies]
+tempest-core.workspace = true
+tempest-source.workspace = true
+num-complex.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[features]
+# Forward the SoapySDR feature to the source crate.
+soapy = ["tempest-source/soapy"]
